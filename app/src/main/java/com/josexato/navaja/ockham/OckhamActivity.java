@@ -12,6 +12,7 @@ import android.provider.OpenableColumns;
 import android.text.InputType;
 import android.util.Log;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.EditText;
@@ -112,7 +113,7 @@ public final class OckhamActivity extends Activity {
         status = NavajaUi.text(this, "", NavajaUi.Style.SECONDARY);
         if (s.signedIn()) renderSignedIn(root);
         else renderSignIn(root);
-        NavajaUi.topMargin(status, 12);
+        gap(status, 12);
         root.addView(status);
     }
 
@@ -132,7 +133,7 @@ public final class OckhamActivity extends Activity {
             render();
         });
         card.addView(tabs, new LinearLayout.LayoutParams(-1, -2));
-        NavajaUi.topMargin(tabs, 12);
+        gap(tabs, 12);
 
         card.addView(label("Correo"));
         EditText email = field("tu@correo.com", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
@@ -171,11 +172,11 @@ public final class OckhamActivity extends Activity {
                 loadProfile();
             });
         });
-        NavajaUi.topMargin(go, 12);
+        gap(go, 12);
         root.addView(go);
         TextView note = NavajaUi.text(this, "Ockham manda al servidor sólo lo que elijas enviar desde esta pantalla. "
                 + "El servidor es de quien te invitó: esa persona puede ver lo que subas.", NavajaUi.Style.MUTED);
-        NavajaUi.topMargin(note, 12);
+        gap(note, 12);
         root.addView(note);
     }
 
@@ -202,7 +203,7 @@ public final class OckhamActivity extends Activity {
         root.addView(card);
 
         LinearLayout send = NavajaUi.card(this);
-        NavajaUi.topMargin(send, 12);
+        gap(send, 12);
         send.addView(NavajaUi.text(this, "Pedir un trabajo", NavajaUi.Style.LABEL));
         if (recipes.isEmpty()) {
             send.addView(NavajaUi.text(this, profile == null ? "Leyendo lo que ofrece el servidor…"
@@ -213,7 +214,7 @@ public final class OckhamActivity extends Activity {
         root.addView(send);
 
         jobBox = NavajaUi.card(this);
-        NavajaUi.topMargin(jobBox, 12);
+        gap(jobBox, 12);
         root.addView(jobBox);
         showJob();
 
@@ -226,7 +227,7 @@ public final class OckhamActivity extends Activity {
             job = null;
             render();
         }));
-        NavajaUi.topMargin(out, 12);
+        gap(out, 12);
         root.addView(out);
     }
 
@@ -245,12 +246,14 @@ public final class OckhamActivity extends Activity {
                     render();
                 }));
             }
-            send.addView(scroll(row));
+            View list = scroll(row);
+            gap(list, 6);
+            send.addView(list);
         } else {
             send.addView(NavajaUi.text(this, r.title, NavajaUi.Style.BODY));
         }
         TextView what = NavajaUi.text(this, r.description, NavajaUi.Style.SECONDARY);
-        NavajaUi.topMargin(what, 8);
+        gap(what, 8);
         send.addView(what);
 
         fields = Form.of(r.parameters);
@@ -282,7 +285,7 @@ public final class OckhamActivity extends Activity {
                     row.addView(chips[i]);
                 }
                 View sc = scroll(row);
-                NavajaUi.topMargin(sc, 4);
+                gap(sc, 4);
                 send.addView(sc);
             } else {
                 int type = f.kind == Form.Kind.TEXT ? InputType.TYPE_CLASS_TEXT
@@ -294,12 +297,12 @@ public final class OckhamActivity extends Activity {
             }
         }
         Button go = NavajaUi.primary(this, "Elegir un archivo y enviarlo", v -> pickFile());
-        NavajaUi.topMargin(go, 12);
+        gap(go, 12);
         send.addView(go);
         if (r.maxSeconds > 120) {
             TextView note = NavajaUi.text(this, "Puede tardar hasta " + r.maxSeconds / 60 + " minutos. Después de subir el "
                     + "archivo se puede cerrar Navaja: el trabajo sigue en el servidor y aquí se retoma.", NavajaUi.Style.MUTED);
-            NavajaUi.topMargin(note, 8);
+            gap(note, 8);
             send.addView(note);
         }
     }
@@ -319,9 +322,22 @@ public final class OckhamActivity extends Activity {
         return Form.values(fields, raw);
     }
 
+    /**
+     * Separación arriba de una vista. (NavajaUi.topMargin sólo sirve para vistas que ya tienen sus medidas puestas;
+     * un botón o un texto recién creados todavía no las tienen.)
+     */
+    private void gap(View v, int dp) {
+        ViewGroup.LayoutParams p = v.getLayoutParams();
+        if (!(p instanceof ViewGroup.MarginLayoutParams)) {
+            p = new LinearLayout.LayoutParams(-1, -2);
+            v.setLayoutParams(p);
+        }
+        ((ViewGroup.MarginLayoutParams) p).topMargin = NavajaUi.dp(this, dp);
+    }
+
     private TextView label(String s) {
         TextView t = NavajaUi.text(this, s, NavajaUi.Style.LABEL);
-        NavajaUi.topMargin(t, 10);
+        gap(t, 10);
         return t;
     }
 
@@ -551,7 +567,8 @@ public final class OckhamActivity extends Activity {
         String line = state(j.state).substring(0, 1).toUpperCase(Locale.ROOT) + state(j.state).substring(1);
         if (j.gpuSeconds > 0) line += String.format(Locale.US, " · %.0f s de GPU", j.gpuSeconds);
         TextView st = NavajaUi.text(this, line, NavajaUi.Style.BODY);
-        if (j.done && !j.succeeded()) st.setTextColor(Palette.BAD);
+        // Rojo sólo cuando algo salió mal; cancelar es una decisión de la persona.
+        if (j.done && !j.succeeded() && !"cancelled".equals(j.state)) st.setTextColor(Palette.BAD);
         jobBox.addView(st);
         if (!j.done) {
             if (!"cancelling".equals(j.state)) {
@@ -563,22 +580,26 @@ public final class OckhamActivity extends Activity {
                         pollSoon(1000);
                     });
                 });
-                NavajaUi.topMargin(stop, 10);
+                gap(stop, 10);
                 jobBox.addView(stop);
             }
             return;
         }
         Vault.setPendingJob(this, ""); // ya se vio terminar
-        if (!j.reason.isEmpty()) jobBox.addView(NavajaUi.text(this, j.reason, NavajaUi.Style.SECONDARY));
+        if (!j.reason.isEmpty() && !"cancelled".equals(j.state)) {
+            TextView why = NavajaUi.text(this, j.reason, NavajaUi.Style.SECONDARY);
+            gap(why, 4);
+            jobBox.addView(why);
+        }
         if (!j.succeeded() || j.verdict == null) return;
         for (final Verdict.File f : j.verdict.files) {
             Button b = NavajaUi.secondary(this, String.format(Locale.US, "Guardar %s (%s)", f.name, size(f.bytes)), v -> pickWhere(f));
-            NavajaUi.topMargin(b, 8);
+            gap(b, 8);
             jobBox.addView(b);
         }
         TextView verdict = NavajaUi.text(this, j.verdict.text(), NavajaUi.Style.MONO);
         verdict.setTextIsSelectable(true);
-        NavajaUi.topMargin(verdict, 10);
+        gap(verdict, 10);
         jobBox.addView(verdict);
     }
 

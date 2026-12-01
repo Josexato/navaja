@@ -17,7 +17,7 @@ public class FormTest {
 
     private static final String SCHEMA = "{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{"
             + "\"fotogramas\":{\"type\":\"integer\",\"minimum\":20,\"maximum\":200,\"description\":\"Cuántos fotogramas.\"},"
-            + "\"fin\":{\"type\":\"number\",\"minimum\":0,\"maximum\":3600},"
+            + "\"fin\":{\"type\":\"number\",\"title\":\"Fin (segundos)\",\"minimum\":0,\"maximum\":3600},"
             + "\"calidad\":{\"enum\":[\"baja\",\"media\",\"alta\",\"maxima\"]},"
             + "\"quitar_plano\":{\"type\":\"boolean\"},"
             + "\"nota\":{\"type\":\"string\",\"maxLength\":5},"
@@ -53,6 +53,7 @@ public class FormTest {
         assertEquals(Form.Kind.CHOICE, f.get(2).kind);
         assertEquals(4, f.get(2).options.size());
         assertEquals("quitar plano", f.get(3).label());
+        assertEquals("Fin (segundos)", f.get(1).label()); // si la receta trae un nombre para mostrar, se usa
         assertTrue(Form.of(null).isEmpty());
     }
 
@@ -68,7 +69,7 @@ public class FormTest {
         assertEquals("«fotogramas» no puede ser menor que 20.", bad("fotogramas", "5"));
         assertEquals("«fotogramas» no puede ser mayor que 200.", bad("fotogramas", "500"));
         assertEquals("«fotogramas» tiene que ser un número entero.", bad("fotogramas", "80.5"));
-        assertEquals("«fin» tiene que ser un número.", bad("fin", "un minuto"));
+        assertEquals("«Fin (segundos)» tiene que ser un número.", bad("fin", "un minuto"));
         assertEquals("«calidad» no es una de las opciones.", bad("calidad", "ultra"));
         assertEquals("«nota» admite hasta 5 caracteres.", bad("nota", "demasiado"));
     }
