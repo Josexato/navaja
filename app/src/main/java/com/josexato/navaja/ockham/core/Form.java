@@ -19,6 +19,8 @@ public final class Form {
 
     public static final class Field {
         public String name = "", description = "";
+        /** El nombre para mostrar, si la receta lo trae. */
+        public String title = "";
         public Kind kind = Kind.TEXT;
         /** Las opciones, si es una lista. */
         public final List<String> options = new ArrayList<>();
@@ -26,9 +28,9 @@ public final class Form {
         public Double min, max;
         public int maxLength;
 
-        /** El nombre para mostrar: «quitar_plano» se lee «quitar plano». */
+        /** El nombre para mostrar: el que trae la receta, o si no el del parámetro («quitar_plano» se lee «quitar plano»). */
         public String label() {
-            return name.replace('_', ' ');
+            return title.isEmpty() ? name.replace('_', ' ') : title;
         }
     }
 
@@ -45,6 +47,7 @@ public final class Form {
             Field f = new Field();
             f.name = String.valueOf(e.getKey());
             f.description = OckhamClient.text(p.get("description"));
+            f.title = OckhamClient.text(p.get("title"));
             Object type = p.get("type");
             if (p.get("enum") instanceof List) {
                 f.kind = Kind.CHOICE;
