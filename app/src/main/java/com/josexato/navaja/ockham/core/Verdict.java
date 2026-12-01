@@ -53,19 +53,32 @@ public final class Verdict {
     public String text() {
         StringBuilder sb = new StringBuilder("RESULTADO\n");
         if (chosen == null || chosen.isEmpty()) sb.append("  (sin datos)\n");
-        else for (Map.Entry<?, ?> e : chosen.entrySet()) sb.append("  ").append(e.getKey()).append(": ").append(show(e.getValue())).append('\n');
+        else for (Map.Entry<?, ?> e : chosen.entrySet()) sb.append("  ").append(name(e.getKey())).append(": ").append(show(e.getValue())).append('\n');
         if (!why.isEmpty()) sb.append("\nPOR QUÉ\n  ").append(why).append('\n');
         sb.append("\nSUPUESTOS\n");
         if (assumptions.isEmpty()) sb.append("  Ninguno declarado.\n");
         else for (String a : assumptions) sb.append("  · ").append(a).append('\n');
         sb.append("\nALTERNATIVAS CONSIDERADAS\n");
         if (alternatives.isEmpty()) sb.append("  Ninguna.\n");
-        else for (Map<?, ?> a : alternatives) sb.append("  · ").append(Json.writeCompact(a)).append('\n');
+        else for (Map<?, ?> a : alternatives) sb.append("  · ").append(alternative(a)).append('\n');
         if (!files.isEmpty()) {
             sb.append("\nARCHIVOS\n");
             for (File f : files) sb.append("  ").append(f.name).append(" (").append(f.bytes).append(" bytes)\n");
         }
         return sb.toString();
+    }
+
+    /** «fotogramas_ubicados» se lee «fotogramas ubicados». */
+    private static String name(Object key) {
+        return String.valueOf(key).replace('_', ' ');
+    }
+
+    /** Una alternativa en una línea: qué se pudo elegir y cuándo conviene. Si no trae esa forma, tal como vino. */
+    private static String alternative(Map<?, ?> a) {
+        if (a.get("opcion") instanceof String) {
+            return a.get("opcion") + (a.get("cuando") instanceof String ? ": " + a.get("cuando") : "");
+        }
+        return Json.writeCompact(a);
     }
 
     private static String show(Object v) {
