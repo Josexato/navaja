@@ -431,4 +431,15 @@ public class OckhamClientTest {
         assertFalse(j.done);
         assertTrue(log.contains("POST /ockham/v1/trabajos/j9/cancelar"));
     }
+
+    @Test
+    public void theVerdictReadsLikeADecision() throws Exception {
+        String json = "{\"elegido\":{\"fotogramas_ubicados\":\"80 de 80\",\"caras\":299999},\"porque\":\"p\",\"supuestos\":[],"
+                + "\"alternativas\":[{\"opcion\":\"Quitar la mesa o el piso\",\"cuando\":\"si salió junto con el objeto\"},{\"otra\":1}]}";
+        String text = Verdict.of((Map<?, ?>) Json.parse(json)).text();
+        assertTrue(text, text.contains("  fotogramas ubicados: 80 de 80\n"));
+        assertTrue(text, text.contains("  caras: 299999\n"));
+        assertTrue(text, text.contains("  · Quitar la mesa o el piso: si salió junto con el objeto\n"));
+        assertTrue(text, text.contains("  · {\"otra\":1}\n")); // una alternativa con otra forma se muestra tal como vino
+    }
 }
