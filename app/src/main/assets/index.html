@@ -226,6 +226,7 @@
   .ico.scan { background: linear-gradient(135deg, #EE5A4F, #C9322C); }
   .ico.tuner { background: linear-gradient(135deg, #3DD6C6, #1FA597); }
   .ico.lan { background: linear-gradient(135deg, #6E8BF0, #3F5AD0); }
+  .ico.tv { background: linear-gradient(135deg, #5FB6A8, #2F7F8C); }
   .ico.cell { background: linear-gradient(135deg, #F28B4C, #D2552A); }
   .ico.mark { background: linear-gradient(135deg, #4CC38A, #23905C); }
   .ico.surv { background: linear-gradient(135deg, #8E9BEF, #5A63C8); }
@@ -332,6 +333,14 @@
           <p>Descubre los equipos de tu Wi‑Fi con su tipo y puertos abiertos. Nada sale a internet.</p>
           <div class="chips"><span class="chip">equipos</span><span class="chip">puertos</span><span class="chip">local</span></div>
           <span class="go">Escanear red →</span>
+        </div>
+        <div class="card" id="cardTv" role="button" tabindex="0">
+          <span class="badge" hidden>Sólo en la app Android</span>
+          <div class="ico tv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><circle cx="12" cy="8" r="2.4"/><path d="M10 14h.01M14 14h.01M10 17.5h.01M14 17.5h.01"/></svg></div>
+          <h3>Control remoto TV</h3>
+          <p>Maneja tu Android TV o Xiaomi TV Box por Wi‑Fi y escribe en el televisor con el teclado del teléfono, sin ir letra por letra.</p>
+          <div class="chips"><span class="chip">teclado</span><span class="chip">números</span><span class="chip">flechas</span><span class="chip">local</span></div>
+          <span class="go">Abrir control →</span>
         </div>
         <div class="card" id="cardCell" role="button" tabindex="0">
           <span class="badge" hidden>Sólo en la app Android</span>
@@ -1283,6 +1292,7 @@
     ['cardScan', () => window.NavajaNative.openScanner()],
     ['cardTuner', () => window.NavajaNative.openTuner && window.NavajaNative.openTuner()],
     ['cardLan', () => window.NavajaNative.openLan && window.NavajaNative.openLan()],
+    ['cardTv', () => window.NavajaNative.openTv && window.NavajaNative.openTv()],
     ['cardCell', () => window.NavajaNative.openCellular && window.NavajaNative.openCellular()],
     ['cardSurv', () => window.NavajaNative.openSurvey && window.NavajaNative.openSurvey()],
     ['cardMark', () => window.NavajaNative.openMarker && window.NavajaNative.openMarker()],

@@ -165,6 +165,15 @@
             android:theme="@android:style/Theme.Material.NoActionBar"
             android:configChanges="orientation|screenSize|keyboardHidden" />
 
+        <!-- Control remoto de Android TV: teclas, números y texto desde el teclado del teléfono, por la red Wi‑Fi. -->
+        <activity
+            android:name=".tv.TvActivity"
+            android:exported="false"
+            android:label="Navaja · Control remoto TV"
+            android:theme="@android:style/Theme.Material.NoActionBar"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|keyboardHidden" />
+
         <!-- Mis escaneos: la lista de lo guardado (carpeta de guardado y escaneos del modo 3). -->
         <activity
             android:name=".measure.LibraryActivity"
