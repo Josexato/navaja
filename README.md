@@ -6,7 +6,7 @@ App **Android** navaja suiza de visualización: abre **GAG · SDJF · SVG · STL
 
 ## 🏠 Pantalla de inicio
 
-Al abrir la app aparece un panel con las funciones: **Visor de archivos**, **Escáner 3D: medir y modelar objetos** (abre un selector con los tres modos), **Afinador**, **Red local**, **Red móvil**, **Marcador**, **Brújula y nivel**, **Pulso**, **Pantonera**, **Diagnóstico del teléfono** (en la versión web las nativas se muestran como «sólo en la app Android»). El botón **⌂ Inicio** de la cabecera y el botón *Atrás* de Android vuelven a este panel.
+Al abrir la app aparece un panel con las funciones: **Visor de archivos**, **Escáner 3D: medir y modelar objetos** (abre un selector con los tres modos), **Afinador**, **Red local**, **Control remoto TV**, **Red móvil**, **Marcador**, **Brújula y nivel**, **Pulso**, **Pantonera**, **Diagnóstico del teléfono** (en la versión web las nativas se muestran como «sólo en la app Android»). El botón **⌂ Inicio** de la cabecera y el botón *Atrás* de Android vuelven a este panel.
 
 ## ✨ Qué abre
 
@@ -206,6 +206,12 @@ Genera un modelo 3D a partir de fotos tomadas cada segundo mientras giras el obj
 | Diagnóstico | botón «Diagnóstico de cámaras»: JSON con IDs físicos, focales, RAW10/12/16, DEPTH16, OIS y combinaciones simultáneas aceptadas |
 
 Límites: el casco visual no reproduce concavidades; objetos blancos sobre papel blanco o sombras fuertes empeoran la silueta; el color es aproximado (sin oclusión).
+
+## 📺 Control remoto TV (botón «Control remoto TV»)
+
+Maneja un Android TV o Google TV (Xiaomi TV Box, Mi Box, Mi TV Stick) por la red Wi‑Fi: flechas y teclas, teclado
+numérico y, sobre todo, escribir en el televisor con el teclado del teléfono. Se empareja una vez con el código que
+muestra el televisor. No pasa por internet. Detalle en [`docs/CONTROL_TV.md`](docs/CONTROL_TV.md).
 
 ## 🌐 Escáner de red local (botón «Red local», Android 11+)
 

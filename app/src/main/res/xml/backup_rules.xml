@@ -7,4 +7,5 @@
     <exclude domain="sharedpref" path="ssjf.xml" />
     <!-- La sesión de Ockham: está cifrada con una llave de este teléfono y no sirve en otro. -->
     <exclude domain="sharedpref" path="ockham.xml" />
+    <exclude domain="sharedpref" path="tv.xml" />
 </full-backup-content>

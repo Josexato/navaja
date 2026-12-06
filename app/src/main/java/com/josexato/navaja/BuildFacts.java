@@ -22,7 +22,7 @@ public final class BuildFacts {
      * atrás, comprobado en Wikipedia (la fecha tiene que constar en el texto del
      * artículo). Así el texto del inicio distingue una versión de otra de un vistazo.
      */
-    static final String FACT = "el 30 de noviembre de 1926 se fundó la Japan Rugby Football Union, que sigue siendo el organismo rector del rugby en Japón";
+    static final String FACT = "el 30 de noviembre de 1926 nació en Vilna Andrew Schally, que en 1977 compartió el Nobel de Medicina por descubrir que el hipotálamo gobierna la producción de hormonas";
 
     /** El texto completo para la versión {@code version}, con el código terminado en {@code codeTime} (ms) y {@code buildsToday} compilaciones ese día. */
     public static String line(String version, long codeTime, int buildsToday) {

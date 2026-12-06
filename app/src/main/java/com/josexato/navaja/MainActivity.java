@@ -144,6 +144,11 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public void openTv() {
+            runOnUiThread(() -> startActivity(new Intent(MainActivity.this, com.josexato.navaja.tv.TvActivity.class)));
+        }
+
+        @JavascriptInterface
         public void openCompass() {
             runOnUiThread(() -> startActivity(new Intent(MainActivity.this, CompassActivity.class)));
         }
